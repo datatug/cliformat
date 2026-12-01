@@ -9,7 +9,9 @@
 package cliformat
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 
@@ -62,7 +64,7 @@ func WriteList[T any](w io.Writer, format string, items []T, nameOf func(T) stri
 		return enc.Close()
 
 	case "json":
-		out, err := json.MarshalIndent(items, "", "  ")
+		out, err := json.Marshal(items, jsonv1.DefaultOptionsV1(), jsontext.WithIndent("  "))
 		if err != nil {
 			return fmt.Errorf("json encode: %w", err)
 		}
